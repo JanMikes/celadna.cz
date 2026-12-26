@@ -6,3 +6,5 @@ framework:
                 auth_bearer: '%strapi.api_key%'
                 headers:
                     Accept: 'application/json'
+                    # Strapi 5 answers in the v4 shape (data.attributes) the hydrators expect
+                    Strapi-Response-Format: 'v4'

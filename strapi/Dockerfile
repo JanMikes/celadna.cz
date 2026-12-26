@@ -19,8 +19,7 @@ ENV NODE_ENV=production
 
 COPY ./package.json ./yarn.lock ./
 
-# @strapi/pack-up (build-time only) still declares node <=20, Strapi 4.26 itself supports 22
-RUN yarn install --frozen-lockfile --ignore-engines --network-timeout 100000
+RUN yarn install --frozen-lockfile --network-timeout 100000
 
 COPY . .
 
