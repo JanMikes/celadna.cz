@@ -46,7 +46,7 @@
                 </div>
             {% endif %}
 
-            {{ aktualita.Popis|markdown_to_html|nl2br }}
+            {{ aktualita.Popis|trim|markdown_to_html|nl2br }}
 
             {% if aktualita.Soubory %}
                 <ul class="files-list" aria-label="Seznam souborů">

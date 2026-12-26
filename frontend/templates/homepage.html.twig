@@ -113,7 +113,7 @@
                               {{ aktualita.DatumZverejneni|date('d.m.Y') }}
                             </time></p>
 
-                            {{ aktualita.Popis|u.truncate(150, '...', true)|markdown_to_html|nl2br }}
+                            {{ aktualita.Popis|u.truncate(150, '...', true)|trim|markdown_to_html|nl2br }}
                         </article>
                     {% endfor %}
 

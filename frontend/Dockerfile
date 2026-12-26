@@ -104,7 +104,7 @@ COPY composer.json composer.lock symfony.lock ./
 RUN composer install --no-interaction --no-scripts
 
 
-FROM node:14 AS js-builder
+FROM node:22-bookworm AS js-builder
 
 WORKDIR /build
 
@@ -113,7 +113,7 @@ COPY --from=prod-composer /www .
 
 # Install npm packages
 COPY package.json yarn.lock webpack.config.js ./
-RUN yarn install
+RUN yarn install --frozen-lockfile
 
 # Production yarn build
 COPY ./assets ./assets

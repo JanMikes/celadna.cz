@@ -42,7 +42,7 @@
                                 </p>
                             {% endif %}
 
-                            {{ aktualita.Popis|u.truncate(150, '...', true)|markdown_to_html|nl2br }}
+                            {{ aktualita.Popis|u.truncate(150, '...', true)|trim|markdown_to_html|nl2br }}
                         </div>
                     </div>
                 </article>

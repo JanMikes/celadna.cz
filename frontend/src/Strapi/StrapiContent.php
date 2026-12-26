@@ -149,7 +149,8 @@ final class StrapiContent implements Content
         filters: $filters,
         pagination: $pagination,
         sort: [
-            'Datum_zverejneni:desc'
+            'Datum_zverejneni:desc',
+            'id:desc',
         ]);
 
         return AktualitaData::createManyFromStrapiResponse($strapiResponse['data']);
@@ -486,7 +487,7 @@ final class StrapiContent implements Content
         $strapiResponse = $this->strapiClient->getApiResource('uredni-deskas', [
             'Soubory',
             'Zodpovedna_osoba.Fotka',
-        ], filters: $filters, pagination: $pagination, sort: ['Datum_zverejneni:desc', 'Nadpis']);
+        ], filters: $filters, pagination: $pagination, sort: ['Datum_zverejneni:desc', 'Nadpis', 'id:desc']);
 
         return UredniDeskaData::createManyFromStrapiResponse($strapiResponse);
     }

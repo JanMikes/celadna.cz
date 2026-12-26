@@ -26,7 +26,7 @@
                       </a>
                     </p>
 
-                    {{ sluzba.Obsah|markdown_to_html|nl2br }}
+                    {{ sluzba.Obsah|trim|markdown_to_html|nl2br }}
                 </article>
             {% endfor %}
         </div>

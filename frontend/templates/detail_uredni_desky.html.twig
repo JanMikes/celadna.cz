@@ -55,7 +55,7 @@
         {% endif %}
 
         {% if uredni_deska.Popis %}
-            {{ uredni_deska.Popis|markdown_to_html|nl2br }}
+            {{ uredni_deska.Popis|trim|markdown_to_html|nl2br }}
         {% endif %}
     </article>
 {% endblock %}

@@ -15,7 +15,7 @@
     }) }}
 
     <section class="kontakty-section" role="region" aria-label="Kontakty">
-        <article>{{ kontakty.Obsah|markdown_to_html|nl2br }}</article>
+        <article>{{ kontakty.Obsah|trim|markdown_to_html|nl2br }}</article>
 
         <h3>Vedení obce</h3>
 
