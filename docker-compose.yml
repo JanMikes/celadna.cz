@@ -5,8 +5,13 @@ services:
             context: ./frontend
             target: dev
         volumes:
-            - ./frontend:/www
-            - ./strapi/public/uploads:/www/public/uploads
+            - ./frontend:/app
+            - ./strapi/public/uploads:/app/public/uploads
+        environment:
+            PHP_DISPLAY_ERRORS: 1
+            # Starts only on request (browser extension or XDEBUG_TRIGGER)
+            XDEBUG_MODE: debug
+            XDEBUG_CONFIG: client_host=host.docker.internal
         ports:
             - '8080:8080'
 
@@ -30,27 +35,29 @@ services:
             - postgres
 
     postgres:
-        image: postgres:14
+        image: postgres:18-bookworm
         environment:
             POSTGRES_DB: celadna
             POSTGRES_USER: celadna
             POSTGRES_PASSWORD: celadna
         volumes:
-            - ./.postgres-data:/var/lib/postgresql/data
+            - ./.postgres18-data:/var/lib/postgresql
 
+    # Older versions than 6.3.4 can be taken over remotely, never publish the port outside of localhost
     adminer:
-        image: adminer:4.8.0
+        image: adminer:6.3.4
         ports:
-            - '8000:8080'
+            - '127.0.0.1:8000:8080'
         depends_on:
             - postgres
 
     js-watch:
-        image: node:14
+        image: node:26-trixie
         volumes:
-            - ./frontend:/www
-        working_dir: /www
+            - ./frontend:/app
+        working_dir: /app
         restart: unless-stopped
-        entrypoint: [""]
         user: 1000:1000
-        command: "bash -c 'yarn install && yarn run watch'"
+        environment:
+            HOME: /tmp
+        command: "bash -c 'npm install && npm run watch'"

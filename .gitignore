@@ -1,3 +1,4 @@
 .postgres-data/
+.postgres18-data/
 
 docker-compose.override.yml
