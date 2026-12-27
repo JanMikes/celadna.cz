@@ -1,5 +1,16 @@
 sentry:
     dsn: '%env(SENTRY_DSN)%'
     options:
-        integrations:
-            - 'Sentry\Integration\IgnoreErrorsIntegration'
+        ignore_exceptions:
+            - Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+        # Sentry 6 collects personal data (IP addresses, cookies) by default, keep it off
+        data_collection:
+            user_info: false
+            cookies:
+                mode: off
+            http_bodies: [incomingRequest]
+            gen_ai:
+                inputs: false
+                outputs: false
+            database_query_data: false
+            queues: false

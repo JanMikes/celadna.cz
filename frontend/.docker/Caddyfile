@@ -1,0 +1,49 @@
+# Based on /etc/caddy/Caddyfile of ghcr.io/thedevs-cz/php:8.5
+{
+	servers {
+		trusted_proxies static private_ranges
+		max_header_size 128kb
+		protocols h1 h2c
+	}
+
+	log {
+		format console
+	}
+
+	# Nothing to save, and the unprivileged user has nowhere to save it
+	persist_config off
+
+	frankenphp {
+		{$FRANKENPHP_CONFIG}
+	}
+}
+
+{$SERVER_NAME::8080} {
+	root * /app/public
+	encode zstd gzip
+
+	import /etc/caddy/static-cache.caddy
+
+	# Encore puts a content hash into the name (app.1a2b3c4d.js): a new version is a new URL
+	@build {
+		path_regexp ^/build/.+\.[0-9a-f]{8}\.[a-z0-9]+$
+		file
+	}
+	header @build Cache-Control "public, max-age=31536000, immutable"
+
+	# Uploaded files are only ever served, never executed. Missing ones end here with a 404.
+	handle /uploads/* {
+		file_server
+	}
+
+	handle {
+		# The front controller is the only PHP file that may run
+		@otherPhp {
+			path_regexp (?i)\.php(/|$)
+			not path /index.php /index.php/*
+		}
+		respond @otherPhp 404
+
+		php_server
+	}
+}

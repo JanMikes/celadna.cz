@@ -1,0 +1,13 @@
+.DS_Store
+**/.DS_Store
+.env.local
+.env.*.local
+.dockerignore
+.gitignore
+Dockerfile
+
+node_modules/
+vendor/
+var/
+public/build/
+public/uploads/
