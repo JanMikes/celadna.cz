@@ -7,6 +7,9 @@ $font-family-sans-serif:     "Montserrat", system-ui, -apple-system, "Segoe UI",
 $font-weight-lighter:         200;
 $font-weight-light:           200;
 
+$nav-link-font-weight:        bold;
+$table-color:                 var(--bs-body-color);
+
 $breadcrumb-divider: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M2.5 0L1 1.5 3.5 4 1 6.5 2.5 8l4-4-4-4z' fill='currentColor'/%3E%3C/svg%3E");
 
 $content-max-width: 1024px;
@@ -1011,7 +1014,7 @@ footer {
         }
 
         @include media-breakpoint-down(lg) {
-            @include make-col-ready(30px);
+            @include make-col-ready();
         }
         @include media-breakpoint-between(xs, sm) {
             @include make-col(12);
@@ -1365,6 +1368,11 @@ footer {
         @extend .table;
         font-size: 14px;
         margin-top: 20px;
+
+        // Separates thead from tbody
+        > :not(:first-child) {
+            border-top: 2px solid currentcolor;
+        }
 
         thead {
             th, td {

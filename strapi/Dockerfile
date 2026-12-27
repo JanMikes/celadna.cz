@@ -1,4 +1,7 @@
-FROM node:22-bookworm AS dev
+FROM node:26-trixie AS dev
+
+# Not part of the Node image any more
+RUN npm install -g yarn@1.22.22
 
 RUN mkdir /app && chown 1000:1000 -R /app
 

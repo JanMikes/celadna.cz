@@ -1,7 +1,4 @@
-import "bootstrap/js/dist/collapse";
-import "bootstrap/js/dist/carousel";
+import "bootstrap/js/dist/collapse.js";
+import "bootstrap/js/dist/carousel.js";
 
 import './styles/app.scss';
-
-// start the Stimulus application
-import './bootstrap';

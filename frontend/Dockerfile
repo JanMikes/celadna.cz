@@ -9,16 +9,16 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --start-interval=1s \
     CMD curl -fsS -o /dev/null http://localhost:8080/robots.txt || exit 1
 
 
-FROM node:22-bookworm AS js-builder
+FROM node:26-trixie AS js-builder
 
 WORKDIR /build
 
-COPY package.json yarn.lock webpack.config.js ./
-RUN yarn install --frozen-lockfile
+COPY package.json package-lock.json webpack.config.js ./
+RUN npm ci --no-fund --no-audit
 
 COPY ./assets ./assets
 
-RUN yarn run build
+RUN npm run build
 
 
 FROM dev AS prod
