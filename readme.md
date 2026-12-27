@@ -7,7 +7,14 @@
 
 ## Development
 
-To get both admin and frontend running simply use:
+Install the packages first, and again whenever a lock file changes:
+```
+docker compose build
+docker compose run --rm --no-deps strapi yarn install --frozen-lockfile
+docker compose run --rm --no-deps frontend composer install
+```
+
+Then start everything:
 ```
 docker compose up
 ```
@@ -16,11 +23,11 @@ docker compose up
 - Strapi: http://localhost:1337/dashboard (Node 26)
 - Adminer: http://localhost:8000
 
-The local database lives in `.postgres18-data` (PostgreSQL 18). To take over data from the former
-PostgreSQL 14 in `.postgres-data`:
+The local database lives in `.postgres18-data` (PostgreSQL 18) and starts empty. To load a dump:
 ```
-docker run -d --name celadna-pg14 -v ./.postgres-data:/var/lib/postgresql/data postgres:14
 docker compose up -d postgres
-docker exec celadna-pg14 pg_dump -U celadna celadna | docker compose exec -T postgres psql -U celadna celadna
-docker rm -f celadna-pg14
+docker compose exec -T postgres psql -U celadna celadna < dump.sql
 ```
+
+Strapi 5 cannot upgrade a database from Strapi 4.1 directly. Start Strapi 4.26 (commit `cb8df85`, Node 22)
+once on such a database, and Strapi 5 after that.

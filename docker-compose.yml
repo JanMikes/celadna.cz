@@ -60,4 +60,4 @@ services:
         user: 1000:1000
         environment:
             HOME: /tmp
-        command: "bash -c 'npm install && npm run watch'"
+        command: "bash -c 'npm ci && npm run watch'"
