@@ -22,7 +22,7 @@ ENV NODE_ENV=production
 
 COPY ./package.json ./yarn.lock ./
 
-RUN yarn install --frozen-lockfile --network-timeout 100000
+RUN yarn install --frozen-lockfile --network-timeout 100000 && yarn cache clean
 
 COPY . .
 
